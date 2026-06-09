@@ -1,7 +1,7 @@
 import allure
 
-from data import GET_ORDERS_PARAMS
-from helpers import get_orders
+from api_client import scooter_api_client
+from data import OrderData
 
 
 @allure.feature("Orders")
@@ -9,7 +9,7 @@ from helpers import get_orders
 class TestGetOrders:
     @allure.title("В тело ответа возвращается список заказов")
     def test_get_orders_success(self):
-        response = get_orders(GET_ORDERS_PARAMS)
+        response = scooter_api_client.get_orders(OrderData.GET_ORDERS_PARAMS)
         body = response.json()
 
         assert response.status_code == 200

@@ -1,38 +1,41 @@
 from datetime import date, timedelta
 
 
-COURIER_PAYLOAD = {
-    "login": "test_courier",
-    "password": "123456",
-    "firstName": "Ivan",
-}
+class CourierData:
+    PAYLOAD = {
+        "login": "test_courier",
+        "password": "123456",
+        "firstName": "Ivan",
+    }
+    CREATE_REQUIRED_FIELDS = ["login", "password"]
+    LOGIN_REQUIRED_FIELDS = ["login"]
+    EMPTY_PASSWORD = ""
+    WRONG_LOGIN_SUFFIX = "_wrong"
+    WRONG_PASSWORD_SUFFIX = "_wrong"
 
-CREATE_COURIER_REQUIRED_FIELDS = ["login", "password"]
-LOGIN_COURIER_REQUIRED_FIELDS = ["login"]
-EMPTY_PASSWORD = ""
-WRONG_LOGIN_SUFFIX = "_wrong"
-WRONG_PASSWORD_SUFFIX = "_wrong"
 
-ORDER_PAYLOAD = {
-    "firstName": "Ivan",
-    "lastName": "Petrov",
-    "address": "Moscow, Test street, 1",
-    "metroStation": 4,
-    "phone": "+7 800 555 35 35",
-    "rentTime": 5,
-    "deliveryDate": (date.today() + timedelta(days=1)).isoformat(),
-    "comment": "Test order",
-}
+class OrderData:
+    PAYLOAD = {
+        "firstName": "Ivan",
+        "lastName": "Petrov",
+        "address": "Moscow, Test street, 1",
+        "metroStation": 4,
+        "phone": "+7 800 555 35 35",
+        "rentTime": 5,
+        "deliveryDate": (date.today() + timedelta(days=1)).isoformat(),
+        "comment": "Test order",
+    }
+    COLORS = [
+        (["BLACK"], "black"),
+        (["GREY"], "grey"),
+        (["BLACK", "GREY"], "black_and_grey"),
+        ([], "without_color"),
+    ]
+    GET_ORDERS_PARAMS = {"limit": 1, "page": 0}
 
-ORDER_COLORS = [
-    (["BLACK"], "black"),
-    (["GREY"], "grey"),
-    (["BLACK", "GREY"], "black_and_grey"),
-    ([], "without_color"),
-]
-GET_ORDERS_PARAMS = {"limit": 1, "page": 0}
 
-CREATE_COURIER_DUPLICATE_MESSAGE = "Этот логин уже используется. Попробуйте другой."
-CREATE_COURIER_NOT_ENOUGH_DATA_MESSAGE = "Недостаточно данных для создания учетной записи"
-LOGIN_NOT_ENOUGH_DATA_MESSAGE = "Недостаточно данных для входа"
-LOGIN_NOT_FOUND_MESSAGE = "Учетная запись не найдена"
+class ResponseMessages:
+    CREATE_COURIER_DUPLICATE = "Этот логин уже используется. Попробуйте другой."
+    CREATE_COURIER_NOT_ENOUGH_DATA = "Недостаточно данных для создания учетной записи"
+    LOGIN_NOT_ENOUGH_DATA = "Недостаточно данных для входа"
+    LOGIN_NOT_FOUND = "Учетная запись не найдена"
